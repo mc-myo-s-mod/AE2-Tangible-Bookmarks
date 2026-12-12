@@ -4,8 +4,9 @@ import appeng.client.api.integrations.jei.IngredientConverters;
 import com.mojang.logging.LogUtils;
 import me.myogoo.ae2tb.config.AE2TBConfig;
 import me.myogoo.ae2tb.client.ScreenContexts;
+import me.myogoo.ae2tb.mixin.jei.BookmarkOverlayAccessor;
+import mezz.jei.gui.overlay.bookmarks.BookmarkOverlay;
 import mezz.jei.gui.overlay.ingredients.IngredientGrid;
-import mezz.jei.gui.overlay.ingredients.IngredientGridWithNavigationController;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.world.item.ItemStack;
@@ -44,10 +45,8 @@ public final class Ae2tbJeiMixinClientAudit {
         }
 
         MixinEnvironment.getCurrentEnvironment().audit();
-        boolean applied = java.util.Arrays.stream(IngredientGridWithNavigationController.class.getDeclaredMethods())
-                .anyMatch(method -> method.getName().contains("ae2tb$handleBookmarkedGridInput"));
-        if (!applied) {
-            throw new AssertionError("AE2TB JEI grid input mixin was not applied");
+        if (!BookmarkOverlayAccessor.class.isAssignableFrom(BookmarkOverlay.class)) {
+            throw new AssertionError("AE2TB cannot identify JEI's bookmark grid");
         }
         boolean amountMixinApplied = java.util.Arrays.stream(IngredientGrid.class.getDeclaredMethods())
                 .anyMatch(method -> method.getName().contains("ae2tb$drawGridAmounts"));

@@ -5,6 +5,7 @@ import appeng.api.stacks.AmountFormat;
 import appeng.client.integrations.jei.GenericEntryStackHelper;
 import appeng.menu.me.common.MEStorageMenu;
 import appeng.menu.me.common.GridInventoryEntry;
+import com.llamalad7.mixinextras.sugar.Local;
 import me.myogoo.ae2tb.client.ScreenContexts;
 import me.myogoo.ae2tb.config.AE2TBConfig;
 import me.myogoo.ae2tb.init.AE2TBItems;
@@ -39,15 +40,10 @@ public abstract class IngredientGridAmountMixin {
     @Unique
     private static final float AE2TB_AMOUNT_SCALE = 0.65F;
 
-    @Inject(
-            method = "drawContents(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V",
-            at = @At("TAIL"),
-            require = 1,
-            expect = 1,
-            remap = false
-    )
-    private void ae2tb$drawGridAmounts(Minecraft minecraft, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY,
-                                     CallbackInfo ci) {
+    // JEI added a trailing boolean. Only the two leading arguments are needed here.
+    @Inject(method = "drawContents", at = @At("TAIL"), require = 1, allow = 1, remap = false)
+    private void ae2tb$drawGridAmounts(CallbackInfo ci, @Local(argsOnly = true) Minecraft minecraft,
+                                     @Local(argsOnly = true) GuiGraphicsExtractor guiGraphics) {
         if (!ScreenContexts.isTerminalOrRecipeViewerScreen(minecraft.screen, RecipesGui.class)) {
             return;
         }

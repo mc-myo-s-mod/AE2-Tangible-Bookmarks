@@ -9,11 +9,36 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.ModList;
 
 @JeiPlugin
 public final class AE2TBJeiPlugin implements IModPlugin {
     private static final String SEARCH_ALIAS = "ae2tb";
+    private IJeiRuntime runtime;
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        if (ModList.get().isLoaded("toomanyrecipeviewers")) {
+            return;
+        }
+        if (runtime == null) {
+            MinecraftForge.EVENT_BUS.register(JeiBookmarkInputHandler.class);
+        }
+        runtime = jeiRuntime;
+        JeiBookmarkInputHandler.setRuntime(jeiRuntime);
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        if (runtime != null) {
+            MinecraftForge.EVENT_BUS.unregister(JeiBookmarkInputHandler.class);
+            JeiBookmarkInputHandler.setRuntime(null);
+            runtime = null;
+        }
+    }
 
     @Override
     public ResourceLocation getPluginUid() {

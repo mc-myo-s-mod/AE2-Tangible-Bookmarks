@@ -8,11 +8,8 @@
     "MEStorageMenuStorageMixin"
   ],
   "client": [
-    "jei.IngredientGridWithNavigationInputMixin",
-    "jei.BookmarkInputHandlerMixin",
+    "jei.BookmarkOverlayAccessor",
     "jei.IngredientGridAmountMixin",
-    "jei.CombinedRecipeFocusSourceMixin",
-    "jei.FocusInputHandlerMixin",
     "rei.ReiFavoriteAmountMixin",
     "rei.ScreenOverlayImplMixin"
   ],

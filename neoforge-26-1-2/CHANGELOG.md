@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 26.0.1 (Minecraft 26.1.2)
+
+### Fixes
+- Fixed a crash when joining a world with newer JEI versions, including when JEI++ is installed.
+- Restored bookmark interactions and storage amounts on newer JEI versions.
 
 ### Features
 - Add an independent, default-off JEI ingredient-list storage amount display toggle in the client config and terminal configuration tab.

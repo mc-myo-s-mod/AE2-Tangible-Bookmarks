@@ -1,9 +1,14 @@
 # Changelog
 
-## Unreleased
+## 15.1.1 (Minecraft 1.20.1)
+
+### Fixes
+- Fixed bookmark clicks and keyboard shortcuts on newer JEI versions, including when JEI++ is installed.
+
+### Features
 
 - Added an opt-in terminal config checkbox to show AE storage amounts in the JEI/EMI ingredient list, independently of bookmark amounts.
-- Render visible list amounts using one AE key lookup map per grid draw; bookmark interactions remain unchanged.
+- Improved performance when displaying storage amounts in the ingredient list.
 
 ## 15.1.0 (Minecraft 1.20.1)
 

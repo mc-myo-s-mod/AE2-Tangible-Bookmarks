@@ -2,6 +2,8 @@ package me.myogoo.ae2tb.gametest;
 
 import me.myogoo.ae2tb.config.AE2TBConfig;
 import me.myogoo.ae2tb.client.ScreenContexts;
+import me.myogoo.ae2tb.mixin.jei.BookmarkOverlayAccessor;
+import mezz.jei.gui.overlay.bookmarks.BookmarkOverlay;
 import me.shedaniel.rei.api.client.favorites.FavoriteEntry;
 import me.shedaniel.rei.api.client.favorites.FavoriteEntryType;
 import me.shedaniel.rei.api.common.entry.EntryStack;
@@ -42,6 +44,10 @@ public final class RecipeViewerClientProbe {
         checkLegacyScreenContext(minecraft);
         // Also transforms lazy recipe-viewer targets before declaring startup successful.
         MixinEnvironment.getCurrentEnvironment().audit();
+        if (ModList.get().isLoaded("jei") && !ModList.get().isLoaded("toomanyrecipeviewers")
+                && !BookmarkOverlayAccessor.class.isAssignableFrom(BookmarkOverlay.class)) {
+            throw new AssertionError("AE2TB cannot identify JEI's bookmark grid");
+        }
         if (ModList.get().isLoaded("roughlyenoughitems")) {
             ReiProbe.run(minecraft);
         }
