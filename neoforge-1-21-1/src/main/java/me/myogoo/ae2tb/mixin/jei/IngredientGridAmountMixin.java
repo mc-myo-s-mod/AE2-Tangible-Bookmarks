@@ -40,9 +40,11 @@ public abstract class IngredientGridAmountMixin {
     @Unique
     private static final float AE2TB_AMOUNT_SCALE = 0.65F;
 
-    // JEI 19.70 reuses the unused boolean argument's local slot before returning.
-    @Inject(method = "drawContents(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/GuiGraphics;IIZ)V",
-            at = @At("TAIL"), remap = false)
+    // Older JEI has no trailing boolean; newer versions may reuse its local slot.
+    @Inject(method = {
+            "drawContents(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/GuiGraphics;II)V",
+            "drawContents(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/GuiGraphics;IIZ)V"
+    }, at = @At("TAIL"), require = 1, allow = 1, remap = false)
     private void ae2tb$drawAmounts(CallbackInfo ci, @Local(argsOnly = true) Minecraft minecraft,
                                   @Local(argsOnly = true) GuiGraphics guiGraphics) {
         if (!(searchable ? AE2TBConfig.showIngredientListAmounts() : AE2TBConfig.showBookmarkAmounts())
@@ -72,7 +74,7 @@ public abstract class IngredientGridAmountMixin {
     @Unique
     private void ae2tb$drawSlotAmount(GuiGraphics guiGraphics, Map<AEKey, GridInventoryEntry> amounts, IngredientListSlot slot) {
         var optionalElement = slot.getOptionalElement();
-        if (optionalElement.isEmpty()) {
+        if (slot.isBlocked() || optionalElement.isEmpty()) {
             return;
         }
         var element = optionalElement.get();

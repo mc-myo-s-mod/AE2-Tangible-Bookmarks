@@ -7,8 +7,11 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.lang.reflect.Method;
@@ -17,6 +20,23 @@ import java.lang.reflect.Method;
 public final class AE2TBJeiPlugin implements IModPlugin {
     private static final String SEARCH_ALIAS = "ae2tb";
     private static final Method AE2_JEI_CONVERTER = findAe2JeiConverter();
+    private JeiBookmarkInputHandler input;
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        if (ModList.get().isLoaded("toomanyrecipeviewers")) return;
+        onRuntimeUnavailable();
+        input = new JeiBookmarkInputHandler(runtime);
+        NeoForge.EVENT_BUS.register(input);
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        if (input != null) {
+            NeoForge.EVENT_BUS.unregister(input);
+            input = null;
+        }
+    }
 
     @Override
     public ResourceLocation getPluginUid() {

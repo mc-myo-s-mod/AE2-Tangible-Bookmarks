@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 19.1.6 (Minecraft 1.21.1)
 
+### Compatibility
+- Restored support for JEI `19.57.0.446` and newer.
+
+### Features
 - Added an opt-in terminal config checkbox to show AE storage amounts in the JEI/EMI ingredient list, independently of bookmark amounts.
 - Render visible list amounts using one AE key lookup map per grid draw; bookmark interactions remain unchanged.
 

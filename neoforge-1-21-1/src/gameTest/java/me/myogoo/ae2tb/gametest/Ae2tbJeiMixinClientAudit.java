@@ -3,12 +3,7 @@ package me.myogoo.ae2tb.gametest;
 import com.mojang.logging.LogUtils;
 import me.myogoo.ae2tb.config.AE2TBConfig;
 import me.myogoo.ae2tb.client.ScreenContexts;
-import mezz.jei.common.input.InputPhase;
-import mezz.jei.common.input.UserInput;
-import mezz.jei.common.input.interaction.IInputInteraction;
-import mezz.jei.common.input.interaction.InputAction;
-import mezz.jei.gui.input.IngredientFocusSource;
-import mezz.jei.gui.input.handlers.IngredientCommands;
+import me.myogoo.ae2tb.mixin.jei.BookmarkOverlayAccessor;
 import mezz.jei.gui.overlay.bookmarks.BookmarkOverlay;
 import mezz.jei.gui.overlay.ingredients.IngredientGrid;
 import net.minecraft.client.Minecraft;
@@ -46,11 +41,15 @@ public final class Ae2tbJeiMixinClientAudit {
         try {
             var lookup = MethodHandles.lookup();
             if (ModList.get().isLoaded("jei")) {
-                lookup.ensureInitialized(IngredientCommands.class);
-                lookup.ensureInitialized(IngredientFocusSource.class);
                 lookup.ensureInitialized(BookmarkOverlay.class);
                 lookup.ensureInitialized(IngredientGrid.class);
-                checkJeiInputActions();
+                if (!BookmarkOverlayAccessor.class.isAssignableFrom(BookmarkOverlay.class)) {
+                    throw new AssertionError("AE2TB cannot identify JEI's bookmark grid");
+                }
+                if (java.util.Arrays.stream(IngredientGrid.class.getDeclaredMethods())
+                        .noneMatch(method -> method.getName().contains("ae2tb$drawAmounts"))) {
+                    throw new AssertionError("AE2TB JEI grid amount mixin was not applied");
+                }
             }
             if (ModList.get().isLoaded("emi")) {
                 Class.forName("dev.emi.emi.screen.EmiScreenManager$ScreenSpace");
@@ -91,38 +90,6 @@ public final class Ae2tbJeiMixinClientAudit {
             AE2TBConfig.CLIENT.showIngredientListAmounts.set(ingredients);
         }
         LOGGER.info("AE2TB ingredient amount config checks PASS");
-    }
-
-    private static void checkJeiInputActions() {
-        int[] actions = {0};
-        boolean[] available = {true};
-        var area = new mezz.jei.common.util.ImmutableRect2i(0, 0, 16, 16);
-        IInputInteraction interaction = InputAction.run(() -> actions[0]++)
-                .within(area::contains).when(() -> available[0]);
-        var release = UserInput.fromVanilla(8, 8, 2, InputPhase.RELEASE).orElseThrow();
-        if (actions[0] != 0) {
-            throw new AssertionError("Preparing a JEI action must not execute it");
-        }
-        interaction.complete(release.withMousePosition(32, 32));
-        if (actions[0] != 0) {
-            throw new AssertionError("Release outside the target must not execute");
-        }
-        available[0] = false;
-        interaction.complete(release);
-        if (actions[0] != 0) {
-            throw new AssertionError("An unavailable target must not execute");
-        }
-        available[0] = true;
-        interaction.complete(release);
-        if (actions[0] != 1) {
-            throw new AssertionError("One valid completion must execute once");
-        }
-        IInputInteraction cancelled = InputAction.run(() -> actions[0]++);
-        cancelled.cancel();
-        if (actions[0] != 1) {
-            throw new AssertionError("Cancelling a JEI action must not execute it");
-        }
-        LOGGER.info("AE2TB JEI input action checks PASS");
     }
 
     @SuppressWarnings("deprecation")

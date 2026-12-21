@@ -10,8 +10,7 @@
   "client": [
     "emi.EmiScreenManagerMixin",
     "emi.EmiScreenSpaceAmountMixin",
-    "jei.IngredientCommandsMixin",
-    "jei.IngredientFocusSourceInvoker",
+    "jei.BookmarkOverlayAccessor",
     "jei.IngredientGridAmountMixin",
     "rei.ReiFavoriteAmountMixin",
     "rei.ScreenOverlayImplMixin"
