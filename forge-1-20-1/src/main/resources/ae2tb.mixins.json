@@ -13,6 +13,7 @@
     "emi.EmiScreenSpaceAmountMixin",
     "jei.BookmarkOverlayAccessor",
     "jei.IngredientGridAmountMixin",
+    "nei.BookmarkPanelMixin",
     "rei.ReiFavoriteAmountMixin",
     "rei.ScreenOverlayImplMixin"
   ],

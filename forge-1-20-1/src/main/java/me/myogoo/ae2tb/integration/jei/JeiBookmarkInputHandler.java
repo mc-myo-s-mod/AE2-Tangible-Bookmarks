@@ -8,6 +8,7 @@ import me.myogoo.ae2tb.client.ScreenContexts;
 import me.myogoo.ae2tb.config.AE2TBConfig;
 import me.myogoo.ae2tb.init.AE2TBItems;
 import me.myogoo.ae2tb.integration.ae2.HandleInteraction;
+import me.myogoo.ae2tb.integration.nei.NeiBookmarks;
 import me.myogoo.ae2tb.mixin.jei.BookmarkOverlayAccessor;
 import me.myogoo.myotus.api.MyotusAPI;
 import mezz.jei.api.runtime.IJeiRuntime;
@@ -20,17 +21,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 
 public final class JeiBookmarkInputHandler {
     private static IJeiRuntime runtime;
     private static PressedBookmark pressed;
+    private static final boolean NEI_INSTALLED = ModList.get().isLoaded("neiaddon");
 
     static void setRuntime(IJeiRuntime jeiRuntime) {
         runtime = jeiRuntime;
         pressed = null;
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    // NEI consumes clicks on its panel at HIGH, including buttons it doesn't use.
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onMousePressed(ScreenEvent.MouseButtonPressed.Pre event) {
         pressed = null;
         var menu = activeMenu();
@@ -45,7 +49,7 @@ public final class JeiBookmarkInputHandler {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onMouseReleased(ScreenEvent.MouseButtonReleased.Pre event) {
         var bookmark = pressed;
         if (bookmark == null || bookmark.button() != event.getButton()) {
@@ -59,7 +63,7 @@ public final class JeiBookmarkInputHandler {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onKeyPressed(ScreenEvent.KeyPressed.Pre event) {
         var menu = activeMenu();
         var action = action(InputConstants.getKey(event.getKeyCode(), event.getScanCode()));
@@ -105,6 +109,12 @@ public final class JeiBookmarkInputHandler {
     }
 
     private static ItemStack hoveredBookmark(double mouseX, double mouseY) {
+        if (NEI_INSTALLED) {
+            var stack = NeiBookmarks.hoveredStack(mouseX, mouseY);
+            if (!stack.isEmpty()) {
+                return stack;
+            }
+        }
         if (!(runtime.getBookmarkOverlay() instanceof BookmarkOverlay overlay) || !overlay.isListDisplayed()
                 || !(overlay instanceof BookmarkOverlayAccessor access)) {
             return ItemStack.EMPTY;

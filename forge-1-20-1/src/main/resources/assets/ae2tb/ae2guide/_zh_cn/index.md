@@ -23,6 +23,8 @@ AE2 Tangible Bookmarks能将物品管理器模组（JEI/EMI/REI）的书签和AE
 
 所有支持的配方查看器共用 AE2TB 的按键设置，可在 Minecraft 的控制菜单或 AE2TB 终端配置页中修改。
 
+安装 **NEI Features for JEI** 后，也可以在 NEI 的物品书签上使用相同的快捷键。NEI 自行显示书签的存储量，不受 AE2TB 显示设置的影响。
+
 这些操作基于物品堆。显示流体或自定义 AE 资源的存储量，并不代表支持直接取出该资源。
 
 ## 配置

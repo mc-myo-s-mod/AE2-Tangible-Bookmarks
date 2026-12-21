@@ -30,6 +30,10 @@ public class Plugin implements IMixinConfigPlugin {
             return isLoaded("roughlyenoughitems");
         }
 
+        if (mixinClassName.contains(".nei.")) {
+            return isLoaded("neiaddon") && isLoaded("jei") && !isLoaded("toomanyrecipeviewers");
+        }
+
         if (mixinClassName.contains("jei")) {
             return isLoaded("jei") && !isLoaded("toomanyrecipeviewers");
         }

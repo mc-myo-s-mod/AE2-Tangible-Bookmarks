@@ -10,6 +10,7 @@
 
 ### Features
 
+- Added item pickup from NEI Features for JEI bookmarks using AE2TB's key bindings. NEI still displays the storage amounts.
 - Added an opt-in terminal config checkbox to show AE storage amounts in the JEI/EMI ingredient list, independently of bookmark amounts.
 - Improved performance when displaying storage amounts in the ingredient list.
 

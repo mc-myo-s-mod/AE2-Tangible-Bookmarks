@@ -23,6 +23,8 @@ With a supported ME terminal open, point at an item bookmark:
 
 All supported viewers use AE2TB's key bindings. Change them in Minecraft's Controls menu or the AE2TB terminal configuration tab.
 
+With **NEI Features for JEI** installed, use the same shortcuts on NEI's item bookmarks. NEI controls its own storage amount display, independently of AE2TB's display settings.
+
 These actions use item stacks. Displaying a fluid or custom AE resource amount does not add direct extraction support for that resource.
 
 ## Configuration
