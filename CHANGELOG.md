@@ -12,7 +12,7 @@ Loader-specific release notes live in each module's `CHANGELOG.md`; the release 
 ### Compatibility
 - Restored support for JEI `19.57.0.446` and newer.
 
-## 15.1.2 (Minecraft 1.20.1)
+## 15.1.1 (Minecraft 1.20.1)
 
 ### Compatibility
 - Blocked JEI `15.70.0.221` and `15.71.0.222` due to a crash when rendering the search overlay.

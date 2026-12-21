@@ -1,11 +1,9 @@
 # Changelog
 
-## 15.1.2 (Minecraft 1.20.1)
+## 15.1.1 (Minecraft 1.20.1)
 
 ### Compatibility
 - Blocked JEI `15.70.0.221` and `15.71.0.222` due to a crash when rendering the search overlay. If affected, update to `15.71.0.223` or newer.
-
-## 15.1.1 (Minecraft 1.20.1)
 
 ### Fixes
 - Fixed bookmark clicks and keyboard shortcuts on newer JEI versions, including when JEI++ is installed.
